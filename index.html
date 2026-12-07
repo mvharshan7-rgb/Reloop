@@ -23,7 +23,7 @@ body{background:radial-gradient(ellipse at 50% 5%,#253014 0,#0b0e08 32%,#070907 
 @media(min-width:801px){.hero{grid-template-columns:1.05fr .95fr}.hero h1{font-size:clamp(58px,6vw,82px)}}
 @media(max-width:800px){.hero{padding-top:20px}.visual{height:390px}.hero-copy{grid-row:2}}
 @media(max-width:540px){.visual{height:310px}.float{padding:11px 13px;font-size:10px}.float b{font-size:14px}.f1{left:0;top:18%}.f2{right:0;bottom:17%}.hero h1{font-size:clamp(48px,13vw,68px)}.btn{border-radius:7px}}
-</style></head><body>
+</style><style id="reloop-polish">:root{--bg:#050706;--panel:#10130f;--mint:#c8ff36;--pale:#e7ffad;--white:#f7f8f4;--muted:#b3b9ad;--line:#ffffff20}html{background:#050706}body{background:#050706;color:#f7f8f4}.nav{border-color:#ffffff24;background:#050706}.links{color:#e0e4dc}.hero{min-height:720px}.hero-copy{position:relative;z-index:2}.hero h1{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.065em}.gradient{background:linear-gradient(100deg,#fff 12%,#e7ffad 58%,#c8ff36);background-clip:text;color:transparent}.lead{color:#c0c6bb}.visual{height:560px}.orbit{border-color:#c8ff3630}.orbit:before{border-color:#ffffff20}.float{background:#0b0e0bdc;border:1px solid #ffffff26;color:#e5e9df;box-shadow:0 18px 55px #0009}.float b{color:#fff}.card,.passport,.stat{background:#10130f;border-color:#ffffff20}.card:hover{border-color:#c8ff3688}.shade{background:#090c09}.cta-box{background:radial-gradient(ellipse at 78% 0%,#c8ff361c,transparent 48%),#10130f;border-color:#c8ff3655}.dialog{background:#10130f;border-color:#ffffff2a}.field input,.field select,.field textarea{background:#070907;border-color:#ffffff30;color:#fff}@media(max-width:800px){.hero{min-height:auto}.visual{height:400px}}@media(max-width:540px){.visual{height:350px}}</style></head><body>
 <header class="wrap nav"><a class="logo" href="#"><i></i>RELOOP</a><nav class="links"><a href="#how">How it works</a><a href="#materials">Materials</a><a href="#passport">Material Passport</a><a href="#impact">Impact</a><a href="#partners">Partners</a></nav><button class="btn" id="openSubmit">Start a ReLoop ↗</button></header>
 <main><section class="wrap hero"><div><div class="eyebrow">Circular living, reimagined</div><h1>Waste isn't<br>the <span class="gradient">end.</span><br>It's a beginning.</h1><p class="lead">Give your unused materials a meaningful next chapter. RELOOP connects people, collection partners and responsible processors to turn everyday waste into new value.</p><div class="actions"><button class="btn" id="heroSubmit">Give materials a new life ↗</button><a class="btn alt" href="#how">Explore the journey ↓</a></div></div><div class="visual"><div class="orbit"></div><canvas id="globe"></canvas><div class="float f1">THE CIRCULAR PROMISE<b>Nothing wasted.</b></div><div class="float f2">YOUR NEXT ACTION<b>Collect. Reuse. Repeat.</b></div></div></section>
 <section class="section wrap" id="how"><div class="head"><div><div class="eyebrow">Simple by design</div><h2>A better loop starts<br>with one small action.</h2></div><p>From the moment you list a material to its next useful life, every step is designed to be clear and accountable.</p></div><div class="steps"><article class="card"><div class="num">01 / COLLECT</div><div class="symbol">♧</div><h3>Share what you have</h3><p>Tell us about unused clothes, electronics or reusable materials ready for a second life.</p></article><article class="card"><div class="num">02 / REWARD</div><div class="symbol">✳</div><h3>Get recognised</h3><p>Eligible contributions can earn reward points as your material moves through the process.</p></article><article class="card"><div class="num">03 / TRANSFORM</div><div class="symbol">⟳</div><h3>Give it a new purpose</h3><p>Collection partners route materials towards reuse, repair or responsible recycling.</p></article><article class="card"><div class="num">04 / RELOOP</div><div class="symbol">∞</div><h3>Keep value moving</h3><p>Follow the material journey and help build a more circular community.</p></article></div></section>
@@ -62,9 +62,9 @@ $('submitMaterial').onclick=async()=>{
   if(!category_id||!material_name||material_name.length<2||!Number.isFinite(quantity)||quantity<1||quantity>10000){$('submitNotice').textContent='Choose a material category, enter a name (at least 2 characters) and a quantity from 1 to 10,000.';return}
   const button=$('submitMaterial');button.disabled=true;button.textContent='Submitting…';$('submitNotice').textContent='Sending your material details securely…';
   try{
-    const {data,error}=await supabase.from('material_submissions').insert({user_id:null,category_id,material_name,quantity,quantity_unit,pickup_postcode:pickup_postcode||null,description:description||null,status:'submitted'}).select('id').single();
+    const {error}=await supabase.from('material_submissions').insert({user_id:null,category_id,material_name,quantity,quantity_unit,pickup_postcode:pickup_postcode||null,description:description||null,status:'submitted'});
     if(error) throw error;
-    $('submitNotice').textContent='Submitted successfully. Reference: '+data.id.slice(0,8).toUpperCase()+'. Our team can review your request.';
+    $('submitNotice').textContent='Your material submission was received successfully. Thank you for helping keep materials in use. Our team can review your request.';
     $('material').value='';$('quantity').value='';$('postcode').value='';$('details').value='';$('category').value='';
     setTimeout(()=>close('submitModal'),3200);
   }catch(error){
@@ -85,7 +85,7 @@ try{
  const specMap='https://threejs.org/examples/textures/planets/earth_specular_2048.jpg';
  loader.load(earthMap,t=>{t.colorSpace=THREE.SRGBColorSpace;earthMat.map=t;earthMat.needsUpdate=true},undefined,()=>{});
  loader.load(bumpMap,t=>{earthMat.bumpMap=t;earthMat.bumpScale=.035;earthMat.needsUpdate=true},undefined,()=>{});
- loader.load(specMap,t=>{earthMat.specularMap=t;earthMat.specular.set(0x9cb96a);earthMat.shininess=24;earthMat.needsUpdate=true},undefined,()=>{});
+ loader.load(specMap,t=>{earthMat.specularMap=t;earthMat.specular.set(0x9fb8cc);earthMat.shininess=34;earthMat.needsUpdate=true},undefined,()=>{});
  const cloudMat=new THREE.MeshPhongMaterial({color:0xffffff,transparent:true,opacity:.34,depthWrite:false});
  const clouds=new THREE.Mesh(new THREE.SphereGeometry(1.295,72,72),cloudMat);earthGroup.add(clouds);
  loader.load('https://threejs.org/examples/textures/planets/earth_clouds_1024.png',t=>{cloudMat.map=t;cloudMat.alphaMap=t;cloudMat.needsUpdate=true},undefined,()=>{});
@@ -95,8 +95,8 @@ try{
  const orbit2=new THREE.Mesh(new THREE.TorusGeometry(1.92,.003,8,220),new THREE.MeshBasicMaterial({color:0xe7ffad,transparent:true,opacity:.34}));orbit2.rotation.set(.25,1.18,.6);orbitGroup.add(orbit2);
  const starPos=[];for(let i=0;i<1100;i++){const p=new THREE.Vector3().randomDirection().multiplyScalar(3+Math.random()*8);starPos.push(p.x,p.y,p.z)}
  const starGeo=new THREE.BufferGeometry();starGeo.setAttribute('position',new THREE.Float32BufferAttribute(starPos,3));scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xc8eee5,size:.012,transparent:true,opacity:.72,sizeAttenuation:true})));
- scene.add(new THREE.AmbientLight(0xc2cba8,1.15));
- const sun=new THREE.DirectionalLight(0xffffff,3.0);sun.position.set(4,2,5);scene.add(sun);
+ scene.add(new THREE.AmbientLight(0xb9c8d8,0.85));
+ const sun=new THREE.DirectionalLight(0xffffff,2.5);sun.position.set(4,2,5);scene.add(sun);
  const fill=new THREE.PointLight(0x7db9e8,1.4);fill.position.set(-4,-1,-3);scene.add(fill);
  function resize(){const w=canvas.clientWidth||300,h=canvas.clientHeight||300;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(canvas);resize();
  let time=0,raf=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
